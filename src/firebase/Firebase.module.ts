@@ -3,15 +3,22 @@ import { FirebaseService } from './Firebase.service';
 import * as admin from 'firebase-admin'
 
 @Module({
-  providers: [FirebaseService],
-  exports : [FirebaseService]
+  providers: [
+    {
+      provide : 'FIREBASE_ADMIN',
+      useFactory : () => {
+          if (admin.apps.length === 0) {
+            admin.initializeApp({
+              projectId: process.env.FIREBASE_PROJECT_ID
+            });
+          }
+
+          return admin;
+        },
+    },
+    FirebaseService
+  ],
+  exports : ['FIREBASE_ADMIN', FirebaseService]
 })
 
-export class FirebaseModule {
-  constructor(){
-    const serviceAccount = require("../../../horoscopoapp-1eaa3-firebase-adminsdk-fbsvc-b052ed5c51.json");
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
-    });
-  }
-}
+export class FirebaseModule {}

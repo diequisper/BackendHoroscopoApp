@@ -4,28 +4,28 @@ export class HoroscopoChinoInfoDto {
 
   @IsString()
   @IsNotEmpty({ message: "El signo chino es requerido" })
-  signoChino: string;
+  signoChino !: string;
 
   @IsString()
-  elemento: string;
+  elemento !: string;
 
   @IsString()
-  polaridad: string;
+  polaridad !: string;
 
   @IsString()
-  troncoCelestial: string;
+  troncoCelestial !: string;
 
   @IsString()
-  ramaTerrestre: string;
+  ramaTerrestre !: string;
 
   @IsString()
   @IsOptional()
   baziExplicacion?: string;
 
   @IsString()
-  descripcion: string;
+  descripcion !: string;
 
   @IsArray()
   @IsString({ each: true })
-  signosCompatibles: string[];
+  signosCompatibles !: string[];
 }

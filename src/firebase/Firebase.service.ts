@@ -1,18 +1,20 @@
-import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { CreateAuthDto } from 'src/auth/dto/Create-auth.dto';
 import * as admin from 'firebase-admin'
 import { BackendUser } from 'src/auth/dto/BackendUser.dto';
-/* import { firebaseAuth, firestore } from './firebase.config'; */
+import { DecodedIdToken } from 'firebase-admin/auth';
 
 @Injectable()
 export class FirebaseService {
 
-  private userCollection = admin.firestore().collection("users");
+  constructor(@Inject('FIREBASE_ADMIN') private readonly firebase: typeof admin,) {}
+
+  private userCollection = this.firebase.firestore().collection("users");
 
   async create(createAuthDto : CreateAuthDto, name : string, birthDate : Date, 
     country : string, timeBirth ?: Date, city ?: string) {
     try {
-      const user = await admin.auth().createUser({
+      const user = await this.firebase.auth().createUser({
         email : createAuthDto.email,
         password : createAuthDto.password,
         displayName : createAuthDto.username
@@ -29,15 +31,15 @@ export class FirebaseService {
     }
   }
 
-  async verify(token: string) {
-  try {
-    const decodedToken = await admin.auth().verifyIdToken(token);
-    return decodedToken;
-  } catch (error) {
-    console.error("Error verificacion de token:", error);
-    throw new Error("Failed to verify token");
+  async verify(token: string) : Promise<DecodedIdToken> {
+    try {
+      const decodedToken = await this.firebase.auth().verifyIdToken(token);
+      return decodedToken;
+    } catch (error) {
+      console.error("Error verificacion de token:", error);
+      throw new Error("Failed to verify token");
+    }
   }
-}
 
   async login(username : string) : Promise<string | undefined> {
     try {

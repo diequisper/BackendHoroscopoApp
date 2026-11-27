@@ -5,24 +5,24 @@ export class HoroscopoOccidentalHoyDto {
   
   @IsString()
   @IsNotEmpty({ message: "El signo es un campo requerido" })
-  signo: string;
+  signo !: string;
 
   @Transform(({ value }) => new Date(value))
   @IsDate({ message: "El input no es de tipo fecha" })
-  fecha: Date;
+  fecha !: Date;
 
   @IsString()
   @IsNotEmpty({ message: "La predicción es requerida" })
-  prediccion: string;
+  prediccion !: string;
 
   @IsString()
-  signoSolar: string;
+  signoSolar !: string;
 
   @IsString()
-  signoLunar: string;
+  signoLunar !: string;
 
   @IsString()
-  ascendente: string;
+  ascendente !: string;
 
   @IsString()
   @IsOptional()
@@ -37,12 +37,12 @@ export class HoroscopoOccidentalHoyDto {
   casaLunar?: string;
 
   @IsString()
-  elemento: string;
+  elemento !: string;
 
   @IsString()
-  modalidad: string;
+  modalidad !: string;
 
   @IsArray()
   @IsString({ each: true })
-  compatibilidad: string[];
+  compatibilidad !: string[];
 }

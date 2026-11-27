@@ -1,42 +1,42 @@
-import { IsDate, IsNotEmpty, IsOptional, IsString, IsNumber, IsArray } from "class-validator";
+import { IsDate, IsNotEmpty, IsString, IsNumber, IsArray } from "class-validator";
 import { Transform } from "class-transformer";
 
 export class HoroscopoChinoHoyDto {
 
   @IsString()
   @IsNotEmpty({ message: "El signo chino es requerido" })
-  signoChino: string;
+  signoChino !: string;
 
   @IsString()
-  elementoAnual: string;
+  elementoAnual !: string;
 
   @Transform(({ value }) => new Date(value))
   @IsDate({ message: "El input no es de tipo fecha" })
-  fecha: Date;
+  fecha !: Date;
 
   @IsString()
   @IsNotEmpty({ message: "La predicción es requerida" })
-  prediccion: string;
+  prediccion !: string;
 
   @IsString()
-  troncoCelestial: string;
+  troncoCelestial !: string;
 
   @IsString()
-  ramaTerrestre: string;
+  ramaTerrestre !: string;
 
   @IsString()
-  bazi: string;
+  bazi !: string;
 
   @IsString()
-  energiaYinYang: string;
+  energiaYinYang !: string;
 
   @IsArray()
   @IsString({ each: true })
-  compatibilidad: string[];
+  compatibilidad !: string[];
 
   @IsNumber()
-  numeroSuerte: number;
+  numeroSuerte !: number;
 
   @IsString()
-  colorSuerte: string;
+  colorSuerte !: string;
 }

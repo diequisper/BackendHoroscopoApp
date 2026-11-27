@@ -4,29 +4,29 @@ export class HoroscopoOccidentalInfoDto {
 
   @IsString()
   @IsNotEmpty({ message: "El signo es un campo requerido" })
-  signo: string;
+  signo !: string;
 
   @IsString()
-  fechas: string;
+  fechas !: string;
 
   @IsString()
-  elemento: string;
+  elemento !: string;
 
   @IsString()
-  modalidad: string;
+  modalidad !: string;
 
   @IsString()
   @IsOptional()
   planetaRegente?: string;
 
   @IsString()
-  descripcion: string;
+  descripcion !: string;
 
   @IsArray()
   @IsString({ each: true })
-  rasgos: string[];
+  rasgos !: string[];
 
   @IsArray()
   @IsString({ each: true })
-  signosCompatibles: string[];
+  signosCompatibles !: string[];
 }

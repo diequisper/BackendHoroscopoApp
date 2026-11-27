@@ -1,8 +1,16 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/Auth.module';
 import { FirebaseModule } from './firebase/Firebase.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [FirebaseModule, AuthModule]
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    FirebaseModule, 
+    AuthModule
+  ]
 })
 export class AppModule {}

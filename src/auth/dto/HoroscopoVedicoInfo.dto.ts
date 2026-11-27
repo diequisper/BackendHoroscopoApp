@@ -4,27 +4,27 @@ export class HoroscopoVedicoInfoDto {
 
   @IsString()
   @IsNotEmpty({ message: "El Rashi Lunar es requerido" })
-  rashiLunar: string;
+  rashiLunar !: string;
 
   @IsString()
-  nakshatra: string;
+  nakshatra !: string;
 
   @IsString()
-  ascendente: string;
+  ascendente !: string;
 
   @IsString()
-  planetaRegente: string;
+  planetaRegente !: string;
 
   @IsString()
-  simbolismo: string;
+  simbolismo !: string;
 
   @IsString()
-  dosha: string;
+  dosha !: string;
 
   @IsString()
-  descripcion: string;
+  descripcion !: string;
 
   @IsArray()
   @IsString({ each: true })
-  compatibilidadNakshatra: string[];
+  compatibilidadNakshatra !: string[];
 }
